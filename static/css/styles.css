@@ -140,17 +140,6 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.1;letter-spac
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(201,168,76,.6);}70%{box-shadow:0 0 0 9px rgba(201,168,76,0);}100%{box-shadow:0 0 0 0 rgba(201,168,76,0);}}
 
 /* ============================================================
-   Trust / formas de pago
-   ============================================================ */
-.trust{background:var(--negro-2);border-bottom:1px solid rgba(201,168,76,.14);}
-.trust-inner{display:flex;align-items:center;gap:14px 30px;flex-wrap:wrap;
-  justify-content:center;padding:16px 24px;}
-.trust-label{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--oro-dim);}
-.trust-items{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;}
-.trust-item{display:inline-flex;align-items:center;gap:9px;color:#A99C88;font-size:.78rem;}
-.trust-item svg{width:18px;height:18px;color:var(--oro);}
-
-/* ============================================================
    Catálogo
    ============================================================ */
 .catalog{padding:clamp(48px,7vw,82px) 24px clamp(60px,8vw,96px);}
@@ -241,7 +230,7 @@ select:focus{outline:none;border-color:var(--oro);}
    Footer
    ============================================================ */
 .site-footer{background:var(--negro-2);color:#9A8E7B;}
-.footer-inner{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px;
+.footer-inner{display:grid;grid-template-columns:1.6fr 1fr;gap:34px;
   padding:clamp(40px,6vw,60px) 24px 34px;}
 .footer-logo-wrap{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
 .footer-logo{width:46px;height:46px;border-radius:50%;object-fit:cover;
