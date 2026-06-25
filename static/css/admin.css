@@ -109,8 +109,9 @@ code{background:var(--crema);border:1px solid var(--linea);padding:1px 6px;
 .admin-table tbody tr:hover{background:var(--crema-2);}
 .admin-table tr:last-child td{border-bottom:none;}
 .cell-img img{width:60px;height:60px;object-fit:cover;border-radius:var(--r-sm);display:block;}
-.cell-actions{white-space:nowrap;display:flex;gap:8px;align-items:center;}
-.cell-actions form{display:inline;}
+.cell-actions{white-space:nowrap;text-align:right;}
+.cell-actions .btn-mini{vertical-align:middle;}
+.cell-actions form{display:inline-block;margin-left:8px;vertical-align:middle;}
 .tag{display:inline-block;background:var(--negro);color:var(--oro-light);font-size:.58rem;
   font-weight:700;padding:4px 9px;border-radius:var(--r-pill);letter-spacing:.08em;
   text-transform:uppercase;margin-right:5px;border:1px solid var(--oro-dim);}
