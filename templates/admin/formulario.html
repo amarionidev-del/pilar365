@@ -1,0 +1,83 @@
+{% extends "admin/base.html" %}
+{% set editando = producto is not none %}
+{% block title %}{{ "Editar" if editando else "Nuevo" }} producto · Admin{% endblock %}
+
+{% block layout %}
+<header class="admin-header">
+  <div class="admin-brand">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
+    <span>Admin · Pilar 325</span>
+  </div>
+  <div class="admin-header-right">
+    <a class="btn-ghost" href="{{ url_for('admin.listado') }}">← Volver</a>
+  </div>
+</header>
+
+<main class="admin-main">
+  <h1>{{ "Editar producto" if editando else "Nuevo producto" }}</h1>
+
+  <form class="admin-form" method="post" enctype="multipart/form-data"
+        action="{{ url_for('admin.editar', prod_id=producto.id) if editando else url_for('admin.nuevo') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
+
+    <label>Nombre
+      <input type="text" name="nombre" required
+             value="{{ producto.nombre if editando else '' }}"/>
+    </label>
+
+    <div class="form-row">
+      <label>Categoría
+        <select name="categoria">
+          {% for slug, etiqueta in categorias %}
+          <option value="{{ slug }}"
+            {{ 'selected' if editando and producto.categoria == slug }}>{{ etiqueta }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Precio (pesos, 0 = "Consultá precio")
+        <input type="number" name="precio" min="0" step="1000"
+               value="{{ producto.precio if editando else 0 }}"/>
+      </label>
+    </div>
+
+    <label>Descripción
+      <textarea name="descripcion" rows="3">{{ producto.descripcion if editando else '' }}</textarea>
+    </label>
+
+    <label>Especificaciones (una por línea, formato <code>Clave: Valor</code>)
+      <textarea name="specs" rows="5"
+        placeholder="Madera: Guayca&#10;Medidas: 2.80 x 1.17 m&#10;Base: Patas tablero">{% if editando %}{% for k, v in producto.specs.items() %}{{ k }}: {{ v }}
+{% endfor %}{% endif %}</textarea>
+    </label>
+
+    <label>Imagen
+      <input type="file" name="imagen" accept="image/*"/>
+      {% if editando and producto.img %}
+      <span class="form-hint">
+        Actual: <a href="{{ url_for('static', filename=producto.img) }}" target="_blank">ver</a>.
+        Subí una nueva sólo si querés reemplazarla.
+      </span>
+      <img class="form-preview" src="{{ url_for('static', filename=producto.img) }}" alt=""/>
+      {% endif %}
+    </label>
+
+    <div class="form-checks">
+      <label class="check">
+        <input type="checkbox" name="destacado"
+          {{ 'checked' if editando and producto.destacado }}/> Destacado
+      </label>
+      <label class="check">
+        <input type="checkbox" name="oferta"
+          {{ 'checked' if editando and producto.oferta }}/> Oferta
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">
+        {{ "Guardar cambios" if editando else "Crear producto" }}
+      </button>
+      <a class="btn-ghost" href="{{ url_for('admin.listado') }}">Cancelar</a>
+    </div>
+  </form>
+</main>
+{% endblock %}

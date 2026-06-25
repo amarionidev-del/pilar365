@@ -1,0 +1,62 @@
+{% extends "admin/base.html" %}
+{% block title %}Productos · Admin Pilar 325{% endblock %}
+
+{% block layout %}
+<header class="admin-header">
+  <div class="admin-brand">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
+    <span>Admin · Pilar 325</span>
+  </div>
+  <div class="admin-header-right">
+    <a class="btn-ghost" href="{{ url_for('index') }}" target="_blank">Ver catálogo</a>
+    <form method="post" action="{{ url_for('admin.logout') }}">
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
+      <button type="submit" class="btn-ghost">Salir</button>
+    </form>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="admin-toolbar">
+    <h1>Productos <span class="muted">({{ productos|length }})</span></h1>
+    <a class="btn-primary" href="{{ url_for('admin.nuevo') }}">+ Nuevo producto</a>
+  </div>
+
+  {% if productos %}
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th></th><th>Nombre</th><th>Categoría</th><th>Precio</th>
+        <th>Etiquetas</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in productos %}
+      <tr>
+        <td class="cell-img">
+          {% if p.img %}<img src="{{ url_for('static', filename=p.img) }}" alt="">{% endif %}
+        </td>
+        <td>{{ p.nombre }}</td>
+        <td class="muted">{{ p.categoria.replace('-', ' ') }}</td>
+        <td>{{ "$" ~ "{:,}".format(p.precio).replace(",", ".") if p.precio else "—" }}</td>
+        <td>
+          {% if p.destacado %}<span class="tag">Destacado</span>{% endif %}
+          {% if p.oferta %}<span class="tag tag-oferta">Oferta</span>{% endif %}
+        </td>
+        <td class="cell-actions">
+          <a class="btn-mini" href="{{ url_for('admin.editar', prod_id=p.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('admin.eliminar', prod_id=p.id) }}"
+                onsubmit="return confirm('¿Eliminar «{{ p.nombre }}»? Esta acción no se puede deshacer.');">
+            <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
+            <button type="submit" class="btn-mini btn-danger">Eliminar</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No hay productos todavía. Creá el primero.</p>
+  {% endif %}
+</main>
+{% endblock %}

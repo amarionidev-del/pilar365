@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}
+{% block title %}Ingresar · Admin Pilar 325{% endblock %}
+
+{% block layout %}
+<div class="login-screen">
+  <form class="login-card" method="post" action="{{ url_for('admin.login') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
+    <img class="login-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
+    <h1>Panel de administración</h1>
+    <p class="login-sub">Pilar 325 — Muebles Artesanales</p>
+    <label>Usuario
+      <input type="text" name="usuario" autocomplete="username" required autofocus/>
+    </label>
+    <label>Contraseña
+      <input type="password" name="clave" autocomplete="current-password" required/>
+    </label>
+    <button type="submit" class="btn-primary">Ingresar</button>
+    <a class="login-back" href="{{ url_for('index') }}">← Volver al catálogo</a>
+  </form>
+</div>
+{% endblock %}
