@@ -19,7 +19,7 @@ from flask import Flask, render_template, url_for
 
 from admin import admin_bp, csrf_token
 from data.productos import CATEGORIAS, PRODUCTOS, WHATSAPP
-from models import Producto, db
+from models import Admin, Producto, db
 
 
 def crear_app() -> Flask:
@@ -43,8 +43,22 @@ def crear_app() -> Flask:
     with app.app_context():
         db.create_all()
         seed_si_vacio()
+        seed_admin()
 
     return app
+
+
+def seed_admin() -> None:
+    """Crea la cuenta admin la primera vez. Toma usuario/clave de las variables
+    de entorno ADMIN_USER / ADMIN_PASSWORD como valores iniciales (por defecto
+    admin/admin). A partir de ahí, la fuente de verdad es la DB y se cambia
+    desde el panel (Mi cuenta)."""
+    if db.session.query(Admin).count() > 0:
+        return
+    admin = Admin(usuario=os.environ.get("ADMIN_USER", "admin"))
+    admin.set_password(os.environ.get("ADMIN_PASSWORD", "admin"))
+    db.session.add(admin)
+    db.session.commit()
 
 
 def seed_si_vacio() -> None:

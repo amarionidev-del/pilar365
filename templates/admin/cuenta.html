@@ -1,0 +1,51 @@
+{% extends "admin/base.html" %}
+{% block title %}Mi cuenta · Admin Pilar 325{% endblock %}
+
+{% block layout %}
+<header class="admin-header">
+  <div class="admin-brand">
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
+    <span>Admin · Pilar 325</span>
+  </div>
+  <div class="admin-header-right">
+    <a class="btn-ghost" href="{{ url_for('admin.listado') }}">← Volver</a>
+  </div>
+</header>
+
+<main class="admin-main">
+  <h1>Mi cuenta</h1>
+  <p class="muted">Cambiá tu usuario o contraseña de acceso al panel.</p>
+
+  <form class="admin-form" method="post" action="{{ url_for('admin.cuenta') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
+
+    <label>Usuario
+      <input type="text" name="usuario" required value="{{ admin.usuario }}"/>
+    </label>
+
+    <hr class="form-sep"/>
+    <p class="form-hint">
+      Para guardar cualquier cambio, confirmá con tu contraseña actual.
+      Dejá los campos de contraseña nueva vacíos si sólo querés cambiar el usuario.
+    </p>
+
+    <label>Contraseña actual
+      <input type="password" name="clave_actual" autocomplete="current-password" required/>
+    </label>
+
+    <div class="form-row">
+      <label>Contraseña nueva
+        <input type="password" name="clave_nueva" autocomplete="new-password"/>
+      </label>
+      <label>Repetir contraseña nueva
+        <input type="password" name="clave_nueva2" autocomplete="new-password"/>
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Guardar cambios</button>
+      <a class="btn-ghost" href="{{ url_for('admin.listado') }}">Cancelar</a>
+    </div>
+  </form>
+</main>
+{% endblock %}

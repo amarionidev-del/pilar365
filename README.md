@@ -18,6 +18,17 @@ El público y el admin **no se interfieren**: el panel está bajo `/admin`, pide
 login y no se enlaza desde la página pública. Para entrar, andá directo a
 `/admin` (o `/admin/login`).
 
+### Credenciales del admin
+
+La cuenta (usuario + contraseña) vive en la **base de datos**. La primera vez
+que arranca, se crea automáticamente tomando los valores de las variables
+`ADMIN_USER` / `ADMIN_PASSWORD` (por defecto `admin` / `admin`).
+
+A partir de ahí, **la fuente de verdad es la DB**: cambiás usuario y contraseña
+desde el panel, en **"Mi cuenta"** (arriba a la derecha). Para guardar un
+cambio hay que confirmar con la contraseña actual. La contraseña se guarda
+*hasheada* (scrypt), nunca en texto plano.
+
 ## Estructura
 
 ```
@@ -72,8 +83,8 @@ La primera vez se crea la base SQLite (`instance/pilar325.db`) y se cargan los
 | Variable | Default | Para qué |
 |----------|---------|----------|
 | `SECRET_KEY` | `dev-inseguro` | Firma las sesiones. **Obligatorio en producción.** |
-| `ADMIN_USER` | `admin` | Usuario del panel admin. |
-| `ADMIN_PASSWORD` | `admin` | Contraseña del panel admin. |
+| `ADMIN_USER` | `admin` | Usuario admin **inicial** (sólo se usa al crear la cuenta la primera vez). |
+| `ADMIN_PASSWORD` | `admin` | Contraseña admin **inicial** (ídem; después se cambia desde "Mi cuenta"). |
 | `DATABASE_URL` | SQLite local | Conexión a la DB. Soporta Postgres (`postgresql://...`). |
 
 ## Despliegue en host gratuito
@@ -103,10 +114,12 @@ Desde el panel `/admin`:
 - **Crear / Editar / Eliminar** productos con formularios.
 - **Imagen**: se sube un archivo (jpg, png, webp, gif). Al editar, sólo se
   reemplaza si subís una nueva.
-- **Especificaciones**: una por línea, formato `Clave: Valor`
-  (ej. `Madera: Guayca`).
+- **Especificaciones**: campos agregables (botón "+ Agregar especificación").
+  Cada fila es una Clave (ej. `Madera`) y un Valor (ej. `Guayca`); se quitan
+  con la ✕.
 - **Precio**: en pesos, entero. `0` muestra "Consultá precio".
 - **Destacado / Oferta**: ponen las etiquetas correspondientes.
+- **Mi cuenta**: cambiar usuario y contraseña de acceso.
 
 `data/productos.py` ya sólo se usa como **semilla inicial**. Una vez creada la
 DB, los cambios se hacen desde el panel.

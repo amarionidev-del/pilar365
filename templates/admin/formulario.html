@@ -44,11 +44,28 @@
       <textarea name="descripcion" rows="3">{{ producto.descripcion if editando else '' }}</textarea>
     </label>
 
-    <label>Especificaciones (una por línea, formato <code>Clave: Valor</code>)
-      <textarea name="specs" rows="5"
-        placeholder="Madera: Guayca&#10;Medidas: 2.80 x 1.17 m&#10;Base: Patas tablero">{% if editando %}{% for k, v in producto.specs.items() %}{{ k }}: {{ v }}
-{% endfor %}{% endif %}</textarea>
-    </label>
+    <div class="specs-field">
+      <span class="specs-label">Especificaciones</span>
+      <div id="specs-rows">
+        {% set specs = producto.specs if editando else {} %}
+        {% for k, v in specs.items() %}
+        <div class="spec-row">
+          <input type="text" name="spec_clave" placeholder="Clave (ej. Madera)" value="{{ k }}"/>
+          <input type="text" name="spec_valor" placeholder="Valor (ej. Guayca)" value="{{ v }}"/>
+          <button type="button" class="spec-del" title="Quitar">✕</button>
+        </div>
+        {% endfor %}
+      </div>
+      <button type="button" id="spec-add" class="btn-mini">+ Agregar especificación</button>
+    </div>
+
+    <template id="spec-row-tpl">
+      <div class="spec-row">
+        <input type="text" name="spec_clave" placeholder="Clave (ej. Madera)"/>
+        <input type="text" name="spec_valor" placeholder="Valor (ej. Guayca)"/>
+        <button type="button" class="spec-del" title="Quitar">✕</button>
+      </div>
+    </template>
 
     <label>Imagen
       <input type="file" name="imagen" accept="image/*"/>
@@ -80,4 +97,8 @@
     </div>
   </form>
 </main>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_form.js') }}"></script>
 {% endblock %}

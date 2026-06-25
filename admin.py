@@ -23,7 +23,7 @@ from flask import (
 from werkzeug.utils import secure_filename
 
 from data.productos import CATEGORIAS
-from models import Producto, db
+from models import Admin, Producto, db
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
 
@@ -64,12 +64,9 @@ def login():
             abort(400)
         usuario = request.form.get("usuario", "")
         clave = request.form.get("clave", "")
-        admin_user = os.environ.get("ADMIN_USER", "admin")
-        admin_pass = os.environ.get("ADMIN_PASSWORD", "admin")
-        ok_user = secrets.compare_digest(usuario, admin_user)
-        ok_pass = secrets.compare_digest(clave, admin_pass)
-        if ok_user and ok_pass:
-            session["admin"] = True
+        admin = Admin.query.filter_by(usuario=usuario).first()
+        if admin and admin.check_password(clave):
+            session["admin"] = admin.id
             destino = request.args.get("next") or url_for("admin.listado")
             return redirect(destino)
         flash("Usuario o contraseña incorrectos.", "error")
@@ -81,6 +78,56 @@ def logout():
     session.pop("admin", None)
     flash("Sesión cerrada.", "ok")
     return redirect(url_for("admin.login"))
+
+
+def _admin_actual() -> Admin | None:
+    return db.session.get(Admin, session.get("admin"))
+
+
+@admin_bp.route("/cuenta", methods=["GET", "POST"])
+@login_required
+def cuenta():
+    admin = _admin_actual()
+    if request.method == "POST":
+        if not _csrf_ok():
+            abort(400)
+        clave_actual = request.form.get("clave_actual", "")
+        if not admin.check_password(clave_actual):
+            flash("La contraseña actual es incorrecta.", "error")
+            return redirect(url_for("admin.cuenta"))
+
+        nuevo_usuario = request.form.get("usuario", "").strip()
+        nueva = request.form.get("clave_nueva", "")
+        nueva2 = request.form.get("clave_nueva2", "")
+
+        if not nuevo_usuario:
+            flash("El usuario no puede quedar vacío.", "error")
+            return redirect(url_for("admin.cuenta"))
+
+        # Validar usuario único (si lo cambia por uno ya usado).
+        existe = Admin.query.filter(
+            Admin.usuario == nuevo_usuario, Admin.id != admin.id
+        ).first()
+        if existe:
+            flash("Ese usuario ya está en uso.", "error")
+            return redirect(url_for("admin.cuenta"))
+
+        admin.usuario = nuevo_usuario
+
+        if nueva or nueva2:
+            if nueva != nueva2:
+                flash("Las contraseñas nuevas no coinciden.", "error")
+                return redirect(url_for("admin.cuenta"))
+            if len(nueva) < 4:
+                flash("La contraseña nueva es muy corta.", "error")
+                return redirect(url_for("admin.cuenta"))
+            admin.set_password(nueva)
+
+        db.session.commit()
+        flash("Datos de acceso actualizados.", "ok")
+        return redirect(url_for("admin.cuenta"))
+
+    return render_template("admin/cuenta.html", admin=admin)
 
 
 # --- CRUD --------------------------------------------------------------------
@@ -150,7 +197,7 @@ def _aplicar_form(prod: Producto) -> None:
     except ValueError:
         prod.precio = 0
 
-    prod.specs = _parsear_specs(request.form.get("specs", ""))
+    prod.specs = _specs_de_form()
 
     # Imagen: sólo se reemplaza si subieron un archivo nuevo.
     archivo = request.files.get("imagen")
@@ -160,15 +207,16 @@ def _aplicar_form(prod: Producto) -> None:
             prod.img = ruta
 
 
-def _parsear_specs(texto: str) -> dict:
-    """Convierte un textarea con líneas 'Clave: Valor' en un diccionario."""
+def _specs_de_form() -> dict:
+    """Arma el diccionario de specs a partir de los campos dinámicos del
+    formulario (listas paralelas spec_clave[] / spec_valor[])."""
+    claves = request.form.getlist("spec_clave")
+    valores = request.form.getlist("spec_valor")
     specs = {}
-    for linea in texto.splitlines():
-        if ":" in linea:
-            clave, valor = linea.split(":", 1)
-            clave, valor = clave.strip(), valor.strip()
-            if clave and valor:
-                specs[clave] = valor
+    for clave, valor in zip(claves, valores):
+        clave, valor = clave.strip(), valor.strip()
+        if clave and valor:
+            specs[clave] = valor
     return specs
 
 

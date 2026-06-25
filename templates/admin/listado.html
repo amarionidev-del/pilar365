@@ -9,6 +9,7 @@
   </div>
   <div class="admin-header-right">
     <a class="btn-ghost" href="{{ url_for('index') }}" target="_blank">Ver catálogo</a>
+    <a class="btn-ghost" href="{{ url_for('admin.cuenta') }}">Mi cuenta</a>
     <form method="post" action="{{ url_for('admin.logout') }}">
       <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
       <button type="submit" class="btn-ghost">Salir</button>

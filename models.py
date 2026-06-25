@@ -2,8 +2,25 @@
 import json
 
 from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import check_password_hash, generate_password_hash
 
 db = SQLAlchemy()
+
+
+class Admin(db.Model):
+    """Credenciales del panel (una sola cuenta compartida, editable)."""
+
+    __tablename__ = "admin"
+
+    id = db.Column(db.Integer, primary_key=True)
+    usuario = db.Column(db.String(80), nullable=False, unique=True)
+    password_hash = db.Column(db.String(255), nullable=False)
+
+    def set_password(self, clave: str) -> None:
+        self.password_hash = generate_password_hash(clave)
+
+    def check_password(self, clave: str) -> bool:
+        return check_password_hash(self.password_hash, clave)
 
 
 class Producto(db.Model):
