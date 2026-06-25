@@ -1,62 +1,97 @@
 {% extends "base.html" %}
 
 {# SVG de WhatsApp reutilizable #}
-{% set wa_svg %}<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>{% endset %}
+{% set wa_svg %}<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>{% endset %}
 
 {% block body %}
-<header>
-  <a class="logo-wrap" href="#">
-    <img class="logo-img" src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
-    <div class="logo-text">
-      <span class="logo-brand">Pilar 325</span>
-      <span class="logo-sub">Muebles Artesanales</span>
-    </div>
-  </a>
-  <nav><a href="#catalogo">Catálogo</a><a href="#pagos">Pagos</a><a href="#contacto">Contacto</a></nav>
-  <div class="header-right">
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo-wrap" href="#top">
+      <img class="logo-img" src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
+      <span class="logo-text">
+        <span class="logo-brand">Pilar 325</span>
+        <span class="logo-sub">Muebles Artesanales</span>
+      </span>
+    </a>
+    <nav class="site-nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#pagos">Pagos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
     <a class="wa-header" href="https://wa.me/{{ whatsapp }}?text=Hola!%20Vi%20el%20cat%C3%A1logo%20de%20Pilar%20325%20y%20quisiera%20consultar." target="_blank">
-      {{ wa_svg|safe }}
-      <span>WhatsApp</span>
+      {{ wa_svg|safe }}<span>WhatsApp</span>
     </a>
   </div>
 </header>
 
-<div class="pagos-strip" id="pagos">
-  <div class="pago-item"><div class="pago-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>Tarjeta crédito / débito</div>
-  <div class="pago-item"><div class="pago-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a1.5 1.5 0 0 1 0 3H9m0 0h5a1.5 1.5 0 0 1 0 3H9"/></svg></div>Mercado Pago</div>
-  <div class="pago-item"><div class="pago-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></div>Transferencia bancaria</div>
-  <div class="pago-item"><div class="pago-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>Cuotas sin interés</div>
-</div>
+<a id="top"></a>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="eyebrow-line"></span>Río Cuarto, Córdoba</span>
+      <h1>Madera con <em>historia</em>, piezas con <em>carácter</em></h1>
+      <p>Mesas, espejos, bancos, tochos y más — madera reciclada y maciza
+         trabajada a mano. Cada pieza es única e irrepetible.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#catalogo">Ver catálogo</a>
+        <a class="btn btn-outline" href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20hacer%20una%20consulta." target="_blank">
+          {{ wa_svg|safe }} Hacé tu consulta
+        </a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>{{ productos|length }}+</strong><span>piezas únicas</span></li>
+        <li><strong>100%</strong><span>maciza &amp; reciclada</span></li>
+        <li><strong>Taller</strong><span>propio · a mano</span></li>
+      </ul>
+    </div>
+    <figure class="hero-media reveal">
+      <img src="{{ url_for('static', filename='img/mesa5.jpg') }}" alt="Mesa artesanal de madera maciza"/>
+      <figcaption><span class="dot"></span>Pieza única · hecha a mano</figcaption>
+    </figure>
+  </div>
+</section>
 
-<div class="hero">
-  <img class="hero-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
-  <div class="hero-eyebrow">Río Cuarto, Córdoba</div>
-  <h1>Madera con <em>historia</em>,<br>piezas con carácter</h1>
-  <p>Mesas, espejos, bancos, tochos y más — madera reciclada y maciza trabajada a mano. Cada pieza es única e irrepetible.</p>
-  <div class="hero-orn">Taller propio · Trabajo artesanal</div>
-</div>
+<section class="trust" id="pagos">
+  <div class="container trust-inner">
+    <span class="trust-label">Formas de pago</span>
+    <div class="trust-items">
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>Tarjeta crédito / débito</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M9 9h4.5a1.5 1.5 0 0 1 0 3H9m0 0h5a1.5 1.5 0 0 1 0 3H9"/></svg>Mercado Pago</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Transferencia</span>
+      <span class="trust-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Cuotas sin interés</span>
+    </div>
+  </div>
+</section>
 
-<div class="page" id="catalogo">
-  <div class="toolbar">
-    <div class="toolbar-left" id="filters">
+<main class="container catalog" id="catalogo">
+  <div class="section-head reveal">
+    <span class="eyebrow"><span class="eyebrow-line"></span>Nuestra colección</span>
+    <h2>El catálogo</h2>
+  </div>
+
+  <div class="toolbar reveal">
+    <div class="filters" id="filters">
       {% for slug, etiqueta in categorias %}
       <button class="filter-btn{{ ' active' if slug == 'todos' }}" data-cat="{{ slug }}">{{ etiqueta }}</button>
       {% endfor %}
     </div>
     <div class="toolbar-right">
       <span class="count" id="count"></span>
-      <select id="sortSelect">
-        <option value="destacado">Destacados</option>
-        <option value="menor">Precio: menor a mayor</option>
-        <option value="mayor">Precio: mayor a menor</option>
-        <option value="az">A–Z</option>
-      </select>
+      <div class="select-wrap">
+        <select id="sortSelect" aria-label="Ordenar productos">
+          <option value="destacado">Destacados</option>
+          <option value="menor">Precio: menor a mayor</option>
+          <option value="mayor">Precio: mayor a menor</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
     </div>
   </div>
 
   <div class="grid" id="grid">
     {% for p in productos %}
-    <div class="card"
+    <article class="card reveal"
          data-id="{{ p.id }}"
          data-categoria="{{ p.categoria }}"
          data-precio="{{ p.precio }}"
@@ -64,42 +99,65 @@
          data-destacado="{{ 1 if p.destacado else 0 }}">
       <div class="card-img-wrap" onclick="openModal({{ p.id }})">
         <img src="{{ url_for('static', filename=p.img) }}" alt="{{ p.nombre }}" loading="lazy">
+        <span class="card-chip">{{ p.categoria.replace('-', ' ') }}</span>
         {% if p.oferta %}<span class="badge oferta">Oferta</span>
         {% elif p.destacado %}<span class="badge">Destacado</span>{% endif %}
+        <span class="card-zoom" aria-hidden="true">Ver detalle</span>
       </div>
       <div class="card-body">
-        <div class="card-cat">{{ p.categoria.replace('-', ' ') }}</div>
-        <div class="card-name">{{ p.nombre }}</div>
-        <div class="card-desc">{{ p.descripcion }}</div>
-        <div class="card-price">{{ formatear_precio(p.precio) }}</div>
-        <div class="card-actions">
-          <a class="btn-wa" href="{{ link_whatsapp(p) }}" target="_blank">{{ wa_svg|safe }} Consultar</a>
-          <button class="btn-ver" onclick="openModal({{ p.id }})">Ver detalle</button>
+        <h3 class="card-name">{{ p.nombre }}</h3>
+        <p class="card-desc">{{ p.descripcion }}</p>
+        <div class="card-foot">
+          <span class="card-price">{{ formatear_precio(p.precio) }}</span>
+          <a class="btn-wa" href="{{ link_whatsapp(p) }}" target="_blank" title="Consultar por WhatsApp">{{ wa_svg|safe }} Consultar</a>
         </div>
       </div>
-    </div>
+    </article>
     {% endfor %}
   </div>
-</div>
+</main>
 
-<footer id="contacto">
-  <div class="footer-logo-wrap">
-    <img class="footer-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
-    <span class="footer-brand">Pilar 325</span>
+<section class="cta-band reveal">
+  <div class="container cta-inner">
+    <div>
+      <h2>¿Buscás algo a medida?</h2>
+      <p>Contanos qué tenés en mente. Trabajamos piezas a pedido según tu espacio.</p>
+    </div>
+    <a class="btn btn-wa-solid" href="https://wa.me/{{ whatsapp }}?text=Hola!%20Quiero%20una%20pieza%20a%20medida." target="_blank">
+      {{ wa_svg|safe }} Escribinos por WhatsApp
+    </a>
   </div>
-  <p>Muebles artesanales de madera maciza y reciclada · Río Cuarto, Córdoba</p>
-  <p style="margin-top:10px"><a href="https://wa.me/{{ whatsapp }}">+54 9 358 438-4447</a><span class="sep">·</span>@pilar325</p>
-  <div class="footer-pagos">
-    <div class="fpago">💳 Tarjeta crédito / débito</div>
-    <div class="fpago">🔵 Mercado Pago</div>
-    <div class="fpago">🏦 Transferencia</div>
-    <div class="fpago">✨ Cuotas sin interés</div>
+</section>
+
+<footer class="site-footer" id="contacto">
+  <div class="container footer-inner">
+    <div class="footer-brand-col">
+      <div class="footer-logo-wrap">
+        <img class="footer-logo" src="{{ url_for('static', filename='img/logo.png') }}" alt="Pilar 325"/>
+        <span class="footer-brand">Pilar 325</span>
+      </div>
+      <p>Muebles artesanales de madera maciza y reciclada.<br>Río Cuarto, Córdoba.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="https://wa.me/{{ whatsapp }}">+54 9 358 438-4447</a>
+      <span>@pilar325</span>
+    </div>
+    <div class="footer-col">
+      <h4>Pagos</h4>
+      <span>Tarjeta crédito / débito</span>
+      <span>Mercado Pago · Transferencia</span>
+      <span>Cuotas sin interés</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© {{ 2025 }} Pilar 325 · Hecho a mano en Río Cuarto</div>
   </div>
 </footer>
 
 <div class="modal-backdrop" id="modal" onclick="closeModalOutside(event)">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Cerrar">✕</button>
     <div class="modal-img" id="modalImg"></div>
     <div class="modal-body">
       <div class="modal-cat" id="modalCat"></div>
@@ -108,7 +166,7 @@
       <div class="modal-specs" id="modalSpecs"></div>
       <div class="modal-price" id="modalPrice"></div>
       <div class="modal-actions">
-        <a class="btn-wa" id="modalWa" href="#" target="_blank">{{ wa_svg|safe }} Consultar</a>
+        <a class="btn-wa" id="modalWa" href="#" target="_blank">{{ wa_svg|safe }} Consultar por WhatsApp</a>
       </div>
     </div>
   </div>

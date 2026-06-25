@@ -105,5 +105,32 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
 });
 
+// --- Scroll reveal ----------------------------------------------------------
+// Aparición suave de tarjetas y secciones al entrar en viewport.
+(function () {
+  const elementos = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || !elementos.length) {
+    elementos.forEach((el) => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("in");
+      });
+    },
+    { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+  );
+  // Stagger sutil entre tarjetas de la grilla.
+  let i = 0;
+  elementos.forEach((el) => {
+    if (el.classList.contains("card")) {
+      el.style.transitionDelay = (i % 8) * 45 + "ms";
+      i++;
+    }
+    io.observe(el);
+  });
+})();
+
 // Estado inicial.
 aplicar();
