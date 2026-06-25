@@ -186,6 +186,18 @@ code{background:var(--crema);border:1px solid var(--linea);padding:1px 6px;
   display:flex;align-items:center;justify-content:center;transition:all .2s;}
 .modal-close:hover{background:var(--negro);color:#fff;border-color:var(--negro);}
 
+/* Modal chico (confirmación de borrado) */
+.admin-modal-sm{align-items:center;}
+.admin-modal-sm .admin-modal-card{max-width:430px;}
+.del-text{margin-top:14px;font-size:.92rem;color:var(--texto-muted);line-height:1.6;}
+.del-text strong{color:var(--texto);}
+.btn-danger-solid{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--rojo);color:#fff;border:none;border-radius:var(--r-pill);
+  padding:12px 22px;font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;
+  box-shadow:0 8px 22px rgba(155,44,44,.28);transition:transform .25s var(--ease),box-shadow .25s,background .2s;}
+.btn-danger-solid:hover{background:#822525;transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(155,44,44,.4);}
+
 /* ============================================================
    Login
    ============================================================ */

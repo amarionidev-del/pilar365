@@ -47,7 +47,7 @@
         <td class="cell-actions">
           <a class="btn-mini" data-edit="{{ p.id }}" href="{{ url_for('admin.editar', prod_id=p.id) }}">Editar</a>
           <form method="post" action="{{ url_for('admin.eliminar', prod_id=p.id) }}"
-                onsubmit="return confirm('¿Eliminar «{{ p.nombre }}»? Esta acción no se puede deshacer.');">
+                class="del-form" data-nombre="{{ p.nombre }}">
             <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
             <button type="submit" class="btn-mini btn-danger">Eliminar</button>
           </form>
@@ -74,6 +74,18 @@
         <button type="button" class="btn-ghost" data-close>Cancelar</button>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="admin-modal admin-modal-sm" id="delModal">
+  <div class="admin-modal-card">
+    <h2 class="admin-modal-title">Eliminar producto</h2>
+    <p class="del-text">¿Seguro que querés eliminar
+      «<strong id="delNombre"></strong>»?<br>Esta acción no se puede deshacer.</p>
+    <div class="form-actions">
+      <button type="button" class="btn-danger-solid" id="delConfirm">Sí, eliminar</button>
+      <button type="button" class="btn-ghost" data-close>Cancelar</button>
+    </div>
   </div>
 </div>
 

@@ -108,4 +108,47 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.classList.contains("open")) cerrar();
   });
+
+  // --- Modal de confirmación de borrado -------------------------------------
+  const delModal = document.getElementById("delModal");
+  if (delModal) {
+    const delNombre = document.getElementById("delNombre");
+    const delConfirm = document.getElementById("delConfirm");
+    let formPendiente = null;
+
+    function abrirDel() {
+      delModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    function cerrarDel() {
+      delModal.classList.remove("open");
+      document.body.style.overflow = "";
+      formPendiente = null;
+    }
+
+    // Interceptar el envío de cada form de borrado.
+    document.querySelectorAll(".del-form").forEach(function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        formPendiente = f;
+        delNombre.textContent = f.dataset.nombre || "";
+        abrirDel();
+      });
+    });
+
+    // Confirmar: enviar el form (form.submit() no dispara el listener de submit).
+    delConfirm.addEventListener("click", function () {
+      if (formPendiente) formPendiente.submit();
+    });
+
+    delModal.addEventListener("click", function (e) {
+      if (e.target === delModal) cerrarDel();
+    });
+    delModal.querySelectorAll(".modal-close, [data-close]").forEach(function (el) {
+      el.addEventListener("click", cerrarDel);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && delModal.classList.contains("open")) cerrarDel();
+    });
+  }
 })();
