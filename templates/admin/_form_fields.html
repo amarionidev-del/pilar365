@@ -1,0 +1,74 @@
+{# Campos internos del formulario de producto.
+   Se usa tanto en la página /admin/nuevo|editar (fallback sin JS) como en el
+   modal del listado. Cuando `producto` viene definido, los campos arrancan con
+   sus valores; cuando es None, arrancan vacíos (el JS del modal los completa). #}
+{% set editando = producto is defined and producto is not none %}
+
+<input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
+
+<label>Nombre
+  <input type="text" name="nombre" required
+         value="{{ producto.nombre if editando else '' }}"/>
+</label>
+
+<div class="form-row">
+  <label>Categoría
+    <select name="categoria">
+      {% for slug, etiqueta in categorias %}
+      <option value="{{ slug }}"
+        {{ 'selected' if editando and producto.categoria == slug }}>{{ etiqueta }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Precio (pesos, 0 = "Consultá precio")
+    <input type="number" name="precio" min="0" step="1000"
+           value="{{ producto.precio if editando else 0 }}"/>
+  </label>
+</div>
+
+<label>Descripción
+  <textarea name="descripcion" rows="3">{{ producto.descripcion if editando else '' }}</textarea>
+</label>
+
+<div class="specs-field">
+  <span class="specs-label">Especificaciones</span>
+  <div class="specs-rows">
+    {% set specs = producto.specs if editando else {} %}
+    {% for k, v in specs.items() %}
+    <div class="spec-row">
+      <input type="text" name="spec_clave" placeholder="Clave (ej. Madera)" value="{{ k }}"/>
+      <input type="text" name="spec_valor" placeholder="Valor (ej. Guayca)" value="{{ v }}"/>
+      <button type="button" class="spec-del" title="Quitar">✕</button>
+    </div>
+    {% endfor %}
+  </div>
+  <button type="button" class="btn-mini spec-add">+ Agregar especificación</button>
+</div>
+
+<template class="spec-row-tpl">
+  <div class="spec-row">
+    <input type="text" name="spec_clave" placeholder="Clave (ej. Madera)"/>
+    <input type="text" name="spec_valor" placeholder="Valor (ej. Guayca)"/>
+    <button type="button" class="spec-del" title="Quitar">✕</button>
+  </div>
+</template>
+
+<label>Imagen
+  <input type="file" name="imagen" accept="image/*"/>
+  <span class="form-hint img-hint" {% if not (editando and producto.img) %}hidden{% endif %}>
+    Subí una imagen nueva sólo si querés reemplazar la actual.
+  </span>
+  <img class="form-preview" alt=""
+       {% if editando and producto.img %}src="{{ url_for('static', filename=producto.img) }}"{% else %}hidden{% endif %}/>
+</label>
+
+<div class="form-checks">
+  <label class="check">
+    <input type="checkbox" name="destacado"
+      {{ 'checked' if editando and producto.destacado }}/> Destacado
+  </label>
+  <label class="check">
+    <input type="checkbox" name="oferta"
+      {{ 'checked' if editando and producto.oferta }}/> Oferta
+  </label>
+</div>

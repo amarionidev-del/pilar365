@@ -168,6 +168,25 @@ code{background:var(--crema);border:1px solid var(--linea);padding:1px 6px;
 .form-actions{display:flex;gap:12px;align-items:center;margin-top:8px;}
 
 /* ============================================================
+   Modal crear / editar
+   ============================================================ */
+.admin-modal{display:none;position:fixed;inset:0;z-index:300;
+  background:rgba(16,14,11,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;}
+.admin-modal.open{display:flex;animation:flash-in .25s ease;}
+.admin-modal-card{position:relative;background:var(--blanco);border:1px solid var(--linea);
+  border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:100%;max-width:660px;
+  padding:30px;margin:auto;animation:modal-pop .3s var(--ease);}
+@keyframes modal-pop{from{opacity:0;transform:translateY(16px) scale(.98);}to{opacity:1;transform:none;}}
+.admin-modal-title{font-size:1.7rem;color:var(--negro);padding-right:36px;}
+.admin-modal .admin-form{border:none;box-shadow:none;padding:0;margin-top:18px;max-width:none;}
+.modal-close{position:absolute;top:16px;right:16px;z-index:2;
+  background:var(--crema);color:var(--texto-muted);border:1px solid var(--linea);
+  border-radius:50%;width:34px;height:34px;font-size:.95rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.modal-close:hover{background:var(--negro);color:#fff;border-color:var(--negro);}
+
+/* ============================================================
    Login
    ============================================================ */
 .login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;

@@ -4,6 +4,7 @@ Vive bajo el prefijo /admin y está protegido por un login de sesión con una
 única credencial compartida (variables de entorno ADMIN_USER / ADMIN_PASSWORD).
 El catálogo público no tiene ningún link a esta sección.
 """
+import json
 import os
 import secrets
 import uuid
@@ -135,7 +136,26 @@ def cuenta():
 @login_required
 def listado():
     productos = Producto.query.order_by(Producto.id.desc()).all()
-    return render_template("admin/listado.html", productos=productos)
+    datos = [
+        {
+            "id": p.id,
+            "nombre": p.nombre,
+            "categoria": p.categoria,
+            "precio": p.precio,
+            "descripcion": p.descripcion,
+            "specs": p.specs,
+            "img": url_for("static", filename=p.img) if p.img else "",
+            "destacado": p.destacado,
+            "oferta": p.oferta,
+        }
+        for p in productos
+    ]
+    return render_template(
+        "admin/listado.html",
+        productos=productos,
+        categorias=CATS_FORM,
+        productos_json=json.dumps(datos, ensure_ascii=False),
+    )
 
 
 @admin_bp.route("/nuevo", methods=["GET", "POST"])

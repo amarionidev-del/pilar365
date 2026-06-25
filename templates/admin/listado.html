@@ -20,7 +20,7 @@
 <main class="admin-main">
   <div class="admin-toolbar">
     <h1>Productos <span class="muted">({{ productos|length }})</span></h1>
-    <a class="btn-primary" href="{{ url_for('admin.nuevo') }}">+ Nuevo producto</a>
+    <a class="btn-primary" id="btnNuevo" href="{{ url_for('admin.nuevo') }}">+ Nuevo producto</a>
   </div>
 
   {% if productos %}
@@ -45,7 +45,7 @@
           {% if p.oferta %}<span class="tag tag-oferta">Oferta</span>{% endif %}
         </td>
         <td class="cell-actions">
-          <a class="btn-mini" href="{{ url_for('admin.editar', prod_id=p.id) }}">Editar</a>
+          <a class="btn-mini" data-edit="{{ p.id }}" href="{{ url_for('admin.editar', prod_id=p.id) }}">Editar</a>
           <form method="post" action="{{ url_for('admin.eliminar', prod_id=p.id) }}"
                 onsubmit="return confirm('¿Eliminar «{{ p.nombre }}»? Esta acción no se puede deshacer.');">
             <input type="hidden" name="_csrf" value="{{ csrf_token() }}"/>
@@ -60,4 +60,27 @@
   <p class="muted">No hay productos todavía. Creá el primero.</p>
   {% endif %}
 </main>
+
+{# Modal de crear / editar (se completa por JS) #}
+<div class="admin-modal" id="prodModal">
+  <div class="admin-modal-card">
+    <button type="button" class="modal-close" aria-label="Cerrar">✕</button>
+    <h2 class="admin-modal-title" id="prodModalTitle">Nuevo producto</h2>
+    <form class="admin-form" id="prodForm" method="post"
+          enctype="multipart/form-data" action="{{ url_for('admin.nuevo') }}">
+      {% include "admin/_form_fields.html" %}
+      <div class="form-actions">
+        <button type="submit" class="btn-primary" id="prodSubmit">Crear producto</button>
+        <button type="button" class="btn-ghost" data-close>Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script id="productos-admin-data" type="application/json">{{ productos_json|safe }}</script>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin_specs.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin_list.js') }}"></script>
 {% endblock %}

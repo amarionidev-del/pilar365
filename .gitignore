@@ -7,5 +7,5 @@ env/
 .DS_Store
 instance/
 # Ignorar imágenes subidas desde el admin (se generan en runtime)
-uploads/*
-!uploads/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
