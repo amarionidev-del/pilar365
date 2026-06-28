@@ -89,6 +89,9 @@ La primera vez se crea la base SQLite (`instance/pilar325.db`) y se cargan los
 
 ## Despliegue en host gratuito
 
+👉 **Guía recomendada paso a paso: [DEPLOY.md](DEPLOY.md)** (PythonAnywhere,
+gratis, con disco persistente — no se borran la base ni las imágenes).
+
 El proyecto es liviano y arranca con `gunicorn app:app` (ver `Procfile`).
 Funciona en Render, Railway, Fly.io, PythonAnywhere, etc.
 
