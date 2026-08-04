@@ -15,10 +15,11 @@ import json
 import os
 from urllib.parse import quote
 
-from flask import Flask, render_template, url_for
+from flask import Flask, render_template
 
 from admin import admin_bp, csrf_token
 from data.productos import CATEGORIAS, PRODUCTOS, WHATSAPP
+from helpers import img_src
 from models import Admin, Producto, db
 
 
@@ -37,8 +38,9 @@ def crear_app() -> Flask:
     db.init_app(app)
     app.register_blueprint(admin_bp)
 
-    # csrf_token() disponible en todas las plantillas.
+    # Helpers disponibles en todas las plantillas.
     app.jinja_env.globals["csrf_token"] = csrf_token
+    app.jinja_env.globals["img_src"] = img_src
 
     with app.app_context():
         db.create_all()
@@ -106,7 +108,7 @@ def _datos_modal(producto: Producto) -> dict:
         "descripcion": producto.descripcion,
         "specs": producto.specs,
         "precio": formatear_precio(producto.precio),
-        "img": url_for("static", filename=producto.img),
+        "img": img_src(producto.img),
         "wa": link_whatsapp(producto),
     }
 

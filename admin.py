@@ -24,6 +24,7 @@ from flask import (
 from werkzeug.utils import secure_filename
 
 from data.productos import CATEGORIAS
+from helpers import img_src
 from models import Admin, Producto, db
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
@@ -144,7 +145,7 @@ def listado():
             "precio": p.precio,
             "descripcion": p.descripcion,
             "specs": p.specs,
-            "img": url_for("static", filename=p.img) if p.img else "",
+            "img": img_src(p.img),
             "destacado": p.destacado,
             "oferta": p.oferta,
         }
@@ -241,13 +242,29 @@ def _specs_de_form() -> dict:
 
 
 def _guardar_imagen(archivo) -> str | None:
-    """Guarda la imagen subida en static/uploads/ y devuelve su ruta relativa
-    a static/, o None si la extensión no está permitida."""
+    """Guarda la imagen subida y devuelve la referencia a guardar en la DB.
+
+    - En producción (si está configurado CLOUDINARY_URL): la sube a Cloudinary
+      y devuelve su URL absoluta (persistente, sobrevive redeploys).
+    - En desarrollo: la guarda en static/uploads/ y devuelve la ruta relativa.
+    Devuelve None si la extensión no está permitida o falla la subida.
+    """
     nombre = secure_filename(archivo.filename)
     ext = nombre.rsplit(".", 1)[-1].lower() if "." in nombre else ""
     if ext not in EXTENSIONES_OK:
         flash("Formato no permitido (usá jpg, png, webp o gif).", "error")
         return None
+
+    if os.environ.get("CLOUDINARY_URL"):
+        import cloudinary.uploader
+
+        try:
+            res = cloudinary.uploader.upload(archivo, folder="pilar325")
+            return res["secure_url"]
+        except Exception:
+            flash("No se pudo subir la imagen. Probá de nuevo.", "error")
+            return None
+
     carpeta = os.path.join(current_app.static_folder, "uploads")
     os.makedirs(carpeta, exist_ok=True)
     final = f"{uuid.uuid4().hex}.{ext}"

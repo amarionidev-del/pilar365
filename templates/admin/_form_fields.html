@@ -59,7 +59,7 @@
     Subí una imagen nueva sólo si querés reemplazar la actual.
   </span>
   <img class="form-preview" alt=""
-       {% if editando and producto.img %}src="{{ url_for('static', filename=producto.img) }}"{% else %}hidden{% endif %}/>
+       {% if editando and producto.img %}src="{{ img_src(producto.img) }}"{% else %}hidden{% endif %}/>
 </label>
 
 <div class="form-checks">

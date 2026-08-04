@@ -85,7 +85,7 @@
          data-nombre="{{ p.nombre }}"
          data-destacado="{{ 1 if p.destacado else 0 }}">
       <div class="card-img-wrap" onclick="openModal({{ p.id }})">
-        <img src="{{ url_for('static', filename=p.img) }}" alt="{{ p.nombre }}" loading="lazy">
+        <img src="{{ img_src(p.img) }}" alt="{{ p.nombre }}" loading="lazy">
         <span class="card-chip">{{ p.categoria.replace('-', ' ') }}</span>
         {% if p.oferta %}<span class="badge oferta">Oferta</span>
         {% elif p.destacado %}<span class="badge">Destacado</span>{% endif %}

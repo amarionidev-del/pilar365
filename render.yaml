@@ -1,0 +1,23 @@
+# Blueprint de Render para Pilar 325.
+# En Render: New → Blueprint → elegí este repo. Render lee este archivo y crea
+# el servicio; te va a pedir cargar los valores de las variables marcadas
+# (DATABASE_URL, CLOUDINARY_URL, ADMIN_USER, ADMIN_PASSWORD).
+services:
+  - type: web
+    name: pilar325
+    runtime: python
+    plan: free
+    branch: deploy-cloud
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true          # Render genera una clave segura sola
+      - key: ADMIN_USER
+        sync: false                  # lo cargás vos en el panel
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DATABASE_URL
+        sync: false                  # connection string de Neon
+      - key: CLOUDINARY_URL
+        sync: false                  # de Cloudinary

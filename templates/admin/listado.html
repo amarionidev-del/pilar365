@@ -35,7 +35,7 @@
       {% for p in productos %}
       <tr>
         <td class="cell-img">
-          {% if p.img %}<img src="{{ url_for('static', filename=p.img) }}" alt="">{% endif %}
+          {% if p.img %}<img src="{{ img_src(p.img) }}" alt="">{% endif %}
         </td>
         <td>{{ p.nombre }}</td>
         <td class="muted">{{ p.categoria.replace('-', ' ') }}</td>
