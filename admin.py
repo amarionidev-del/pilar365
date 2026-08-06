@@ -261,8 +261,10 @@ def _guardar_imagen(archivo) -> str | None:
         try:
             res = cloudinary.uploader.upload(archivo, folder="pilar325")
             return res["secure_url"]
-        except Exception:
-            flash("No se pudo subir la imagen. Probá de nuevo.", "error")
+        except Exception as e:
+            # Log del error real (aparece en los logs de Render).
+            current_app.logger.exception("Fallo la subida a Cloudinary")
+            flash(f"No se pudo subir la imagen: {e}", "error")
             return None
 
     carpeta = os.path.join(current_app.static_folder, "uploads")
